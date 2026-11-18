@@ -1,7 +1,7 @@
-export type ProjectId = 'supermart' | 'music-hub' | 'todoly' | 'forty-eight-laws';
+export type ProjectId = 'supermart' | 'music-hub' | 'todoly' | 'forty-eight-laws' | 'gin-wingfield';
 
 /** How the project title is typeset — gives every project its own voice. */
-export type TitleFont = 'display' | 'wide' | 'mono' | 'serif';
+export type TitleFont = 'display' | 'wide' | 'mono' | 'serif' | 'airy';
 
 export interface ProjectTheme {
   bg: string;
@@ -49,6 +49,7 @@ const SUPERMART_URL = 'https://alihassansuperstore.vercel.app/';
 const MUSIC_URL = 'https://music-hub-omega-livid.vercel.app/';
 const TODOLY_URL = 'https://project-todoly.vercel.app/';
 const LAWS_URL = 'https://laws-ashen.vercel.app/';
+const GIN_URL = 'https://gin-filed.vercel.app/';
 
 export const PROJECTS: Project[] = [
   {
@@ -141,6 +142,33 @@ export const PROJECTS: Project[] = [
       accent: '#c9a45c',
       accent2: '#8f2d3a',
       titleFont: 'serif',
+    },
+  },
+  {
+    id: 'gin-wingfield',
+    index: '05',
+    name: 'Gin Wingfield Designs',
+    category: 'Landscape studio website',
+    // Wording is based on the site's own page title and description. Edit it freely.
+    description:
+      'A website for a landscape design studio in Dubai, presenting its services: garden design, outdoor living spaces, water features, irrigation and 3D renderings.',
+    // The technology stack for this project was not provided — add it here when ready,
+    // e.g. ['React', 'Tailwind CSS']. While empty, the stack row is hidden.
+    stack: [],
+    liveUrl: GIN_URL,
+    // TEMPORARY: this points to the GitHub profile until the repository link is available.
+    // Replace it with the repository URL, e.g. 'https://github.com/afiaashfaq071-pixel/<repo>'.
+    githubUrl: 'https://github.com/afiaashfaq071-pixel',
+    screenshots: screenshotSources('gin-wingfield', GIN_URL),
+    visual: 'A dark, near-black green colour scheme that suits a landscape and garden design studio.',
+    theme: {
+      bg: '#101310',
+      surface: '#1b231c',
+      fg: '#eef3ea',
+      muted: '#9fae9c',
+      accent: '#b7d9a8',
+      accent2: '#e6d3a3',
+      titleFont: 'airy',
     },
   },
 ];

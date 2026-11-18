@@ -43,9 +43,9 @@ export const JOURNEY: Milestone[] = [
     id: 'projects',
     index: '04',
     title: 'Developing independent projects',
-    body: 'Four projects are now live on the web: a grocery store, a music experience, a task manager and a learning app — each with its own identity.',
+    body: 'Five projects are now live on the web: a grocery store, a music experience, a task manager, a learning app and a landscape studio website — each with its own identity.',
     status: 'done',
-    projectIds: ['supermart', 'music-hub', 'todoly', 'forty-eight-laws'],
+    projectIds: ['supermart', 'music-hub', 'todoly', 'forty-eight-laws', 'gin-wingfield'],
   },
   {
     id: 'portfolio',

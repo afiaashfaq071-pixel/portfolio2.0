@@ -8,7 +8,7 @@ import { Door } from '../components/projects/Door';
 import { useProjectViewer } from '../context/ProjectViewerContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 
-/** The experimental gallery: four doors, one per project. */
+/** The experimental gallery: one door per project. */
 export function Work() {
   const sectionRef = useRef<HTMLElement>(null);
   const armed = useInView(sectionRef, { once: true, margin: '300px 0px' });
@@ -28,7 +28,7 @@ export function Work() {
         <SectionHeading
           id="work-title"
           eyebrow="01 — Selected work"
-          title="Four projects. Four doors."
+          title="Five projects. Five doors."
           accent={['doors']}
           description="Each door leads into one project I built. Step inside to see what it is, how it was made and where to find it live."
         />

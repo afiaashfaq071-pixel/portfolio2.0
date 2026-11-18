@@ -33,6 +33,7 @@ const SUPERMART: SkillUsage = { label: 'Ali Hassan Supermart', projectId: 'super
 const MUSIC: SkillUsage = { label: 'Music Hub', projectId: 'music-hub' };
 const TODOLY: SkillUsage = { label: 'Todoly', projectId: 'todoly' };
 const LAWS: SkillUsage = { label: '48 Laws', projectId: 'forty-eight-laws' };
+const GIN: SkillUsage = { label: 'Gin Wingfield Designs', projectId: 'gin-wingfield' };
 
 export const SKILLS: Skill[] = [
   {
@@ -110,6 +111,6 @@ export const SKILLS: Skill[] = [
     name: 'Vercel',
     group: 'tools',
     blurb: 'Where the live projects are deployed.',
-    usedIn: [SUPERMART, MUSIC, TODOLY, LAWS],
+    usedIn: [SUPERMART, MUSIC, TODOLY, LAWS, GIN],
   },
 ];

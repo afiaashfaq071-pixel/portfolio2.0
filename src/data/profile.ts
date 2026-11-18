@@ -50,13 +50,13 @@ export const PROFILE: Profile = {
     'A passionate beginner frontend developer focused on building modern, responsive, interactive, and visually impressive websites.',
   portrait: '/portrait.jpg',
   contact: {
-    email: 'abdulkhaliqdev9@gmail.com',
-    phone: '+92-3418469866',
+    email: '',
+    phone: '',
     formEndpoint: '',
   },
   socials: {
     github: 'https://github.com/afiaashfaq071-pixel',
-    instagram: 'https://www.instagram.com/abdul_khaliq1126?srtk=MWw3NzJ2ZTF6MjRsOA==',
+    instagram: '',
   },
 };
 

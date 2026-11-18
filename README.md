@@ -29,9 +29,11 @@ Everything personal lives in **`src/data/profile.ts`**. Nothing is invented — 
 | Instagram | `PROFILE.socials.instagram` (username or full URL) | Placeholder shown, footer icon hidden |
 | Contact form delivery | `PROFILE.contact.formEndpoint` (e.g. a Formspree URL) | Uses your email (mailto) once set; otherwise tells the visitor it is not connected |
 
-Also recommended: add real screenshots to `public/screenshots/` (`supermart.jpg`, `music-hub.jpg`, `todoly.jpg`, `forty-eight-laws.jpg`, about 1400 × 900). If they are missing, the site tries a free automatic screenshot of each live site, and then falls back to each project's own designed artwork.
+Also recommended: add real screenshots to `public/screenshots/` (`supermart.jpg`, `music-hub.jpg`, `todoly.jpg`, `forty-eight-laws.jpg`, `gin-wingfield.jpg`, about 1400 × 900). If they are missing, the site tries a free automatic screenshot of each live site, and then falls back to each project's own designed artwork.
 
-The technology stack for **48 Laws** was not provided, so its stack row is hidden. Add it in `src/data/projects.ts` (`stack: [...]`).
+The technology stack for **48 Laws** and **Gin Wingfield Designs** was not provided, so their stack rows are hidden. Add them in `src/data/projects.ts` (`stack: [...]`).
+
+**Gin Wingfield Designs — temporary GitHub link:** its GitHub button currently points to your GitHub profile. When the repository exists, replace `githubUrl` for `gin-wingfield` in `src/data/projects.ts` (search for `TEMPORARY`).
 
 ## Structure
 

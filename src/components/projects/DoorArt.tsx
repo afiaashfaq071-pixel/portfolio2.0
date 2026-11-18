@@ -165,6 +165,65 @@ function LawsArt({ t }: { t: ProjectTheme }) {
   );
 }
 
+const TREES: Array<{ left: string; size: number; delay: number }> = [
+  { left: '10%', size: 2.6, delay: 0 },
+  { left: '27%', size: 3.6, delay: 90 },
+  { left: '66%', size: 3.2, delay: 160 },
+  { left: '84%', size: 2.4, delay: 60 },
+];
+
+function GinArt({ t }: { t: ProjectTheme }) {
+  return (
+    <div
+      className="absolute inset-0 overflow-hidden"
+      style={{ background: `linear-gradient(180deg, ${t.surface}, ${t.bg} 78%)` }}
+    >
+      {/* Sun */}
+      <div
+        className="absolute left-1/2 top-[24%] aspect-square w-[34%] -translate-x-1/2 rounded-full transition-transform duration-1000 ease-out-expo group-data-[active=true]:-translate-y-5"
+        style={{
+          background: `radial-gradient(circle at 35% 35%, ${t.fg}, ${t.accent2})`,
+          boxShadow: `0 0 90px ${t.accent2}66`,
+        }}
+      />
+
+      {/* Layered hills */}
+      <div
+        className="absolute -left-[25%] bottom-[24%] h-[34%] w-[150%] rounded-[50%] transition-transform duration-1000 ease-out-expo group-data-[active=true]:translate-x-4"
+        style={{ background: `${t.accent}22` }}
+      />
+      <div
+        className="absolute -left-[35%] bottom-[12%] h-[34%] w-[140%] rounded-[50%] transition-transform duration-1000 ease-out-expo group-data-[active=true]:-translate-x-4"
+        style={{ background: `${t.accent}3d` }}
+      />
+      <div
+        className="absolute -left-[20%] -bottom-[8%] h-[34%] w-[140%] rounded-[50%]"
+        style={{ background: `${t.surface}` }}
+      />
+
+      {/* Trees */}
+      {TREES.map((tree) => (
+        <div
+          key={tree.left}
+          className="absolute bottom-[14%] flex origin-bottom flex-col items-center transition-transform duration-700 ease-out-expo group-data-[active=true]:scale-110"
+          style={{ left: tree.left, transitionDelay: `${tree.delay}ms` }}
+        >
+          <span
+            className="block rounded-full"
+            style={{
+              width: `${tree.size}rem`,
+              height: `${tree.size * 1.15}rem`,
+              background: t.accent,
+              opacity: 0.85,
+            }}
+          />
+          <span className="block h-5 w-0.5" style={{ background: `${t.accent}99` }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 interface DoorArtProps {
   project: Project;
 }
@@ -179,6 +238,7 @@ export function DoorArt({ project }: DoorArtProps) {
       {project.id === 'music-hub' && <MusicArt t={t} />}
       {project.id === 'todoly' && <TodolyArt t={t} />}
       {project.id === 'forty-eight-laws' && <LawsArt t={t} />}
+      {project.id === 'gin-wingfield' && <GinArt t={t} />}
 
       {/* Handle */}
       <div

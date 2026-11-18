@@ -94,6 +94,27 @@ export function ProjectBackdrop({ project, className }: ProjectBackdropProps) {
           />
         </>
       )}
+
+      {project.id === 'gin-wingfield' && (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{ background: `radial-gradient(90% 60% at 50% 100%, ${t.accent}26, transparent)` }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `repeating-linear-gradient(0deg, ${t.accent}14 0 1px, transparent 1px 34px)`,
+              WebkitMaskImage: 'linear-gradient(to top, #000, transparent 70%)',
+              maskImage: 'linear-gradient(to top, #000, transparent 70%)',
+            }}
+          />
+          <div
+            className="absolute -top-1/4 right-[-10%] size-[60%] rounded-full"
+            style={{ background: `radial-gradient(closest-side, ${t.accent2}24, transparent)` }}
+          />
+        </>
+      )}
     </div>
   );
 }
