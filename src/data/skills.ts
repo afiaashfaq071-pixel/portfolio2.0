@@ -1,4 +1,4 @@
-import type { ProjectId } from './projects';
+export type SkillId = 'html5' | 'css3' | 'javascript' | 'react' | 'tailwind' | 'responsive' | 'git' | 'github' | 'vercel';
 
 export type SkillGroupId = 'frontend' | 'tools';
 
@@ -7,110 +7,77 @@ export interface SkillGroup {
   label: string;
 }
 
-/** Where a skill appears. A `projectId` makes it clickable; without one it is a plain label. */
-export interface SkillUsage {
-  label: string;
-  projectId?: ProjectId;
-}
-
 export interface Skill {
-  id: string;
+  id: SkillId;
   name: string;
   group: SkillGroupId;
-  /** What the technology is — descriptive only, no levels or percentages. */
+  /** What the technology is: descriptive only, no levels or percentages. */
   blurb: string;
-  /** Only places that are backed by the project list. */
-  usedIn: SkillUsage[];
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
   { id: 'frontend', label: 'Frontend Development' },
-  { id: 'tools', label: 'Tools & Libraries' },
+  { id: 'tools', label: 'Development Tools' },
 ];
 
-const PORTFOLIO: SkillUsage = { label: 'This portfolio' };
-const SUPERMART: SkillUsage = { label: 'Ali Hassan Supermart', projectId: 'supermart' };
-const MUSIC: SkillUsage = { label: 'Music Hub', projectId: 'music-hub' };
-const TODOLY: SkillUsage = { label: 'Todoly', projectId: 'todoly' };
-const LAWS: SkillUsage = { label: '48 Laws', projectId: 'forty-eight-laws' };
-const GIN: SkillUsage = { label: 'Gin Wingfield Designs', projectId: 'gin-wingfield' };
-
+/**
+ * The skills shown on the site. Which projects each skill appears in is not listed here:
+ * it is worked out from the `skills` field of every published project (see data/projects.ts),
+ * so adding a project keeps this section accurate automatically.
+ */
 export const SKILLS: Skill[] = [
   {
     id: 'html5',
     name: 'HTML5',
     group: 'frontend',
-    blurb: 'Semantic structure — the foundation every page is built on.',
-    usedIn: [MUSIC],
+    blurb: 'Semantic page structure: the foundation every interface is built on.',
   },
   {
     id: 'css3',
     name: 'CSS3',
     group: 'frontend',
-    blurb: 'Layout, typography and motion — where an interface gets its personality.',
-    usedIn: [MUSIC],
+    blurb: 'Layout, typography and motion, where an interface gets its personality.',
   },
   {
     id: 'javascript',
     name: 'JavaScript',
     group: 'frontend',
     blurb: 'The language that makes interfaces respond and behave.',
-    usedIn: [SUPERMART, MUSIC, TODOLY],
   },
   {
     id: 'react',
-    name: 'React',
+    name: 'React.js',
     group: 'frontend',
     blurb: 'Component-based interfaces built from small, reusable pieces.',
-    usedIn: [SUPERMART, TODOLY, PORTFOLIO],
-  },
-  {
-    id: 'typescript',
-    name: 'TypeScript',
-    group: 'frontend',
-    blurb: 'JavaScript with types — safer, more readable code.',
-    usedIn: [PORTFOLIO],
   },
   {
     id: 'tailwind',
     name: 'Tailwind CSS',
     group: 'frontend',
     blurb: 'Utility-first styling for fast, consistent, responsive design.',
-    usedIn: [SUPERMART, TODOLY, PORTFOLIO],
   },
   {
-    id: 'framer-motion',
-    name: 'Framer Motion',
-    group: 'tools',
-    blurb: 'Declarative animation for React — transitions, gestures and scroll effects.',
-    usedIn: [PORTFOLIO],
-  },
-  {
-    id: 'lucide',
-    name: 'Lucide React',
-    group: 'tools',
-    blurb: 'A clean, consistent icon set for React interfaces.',
-    usedIn: [PORTFOLIO],
+    id: 'responsive',
+    name: 'Responsive Web Design',
+    group: 'frontend',
+    blurb: 'Layouts designed to work properly on phones, tablets and desktops.',
   },
   {
     id: 'git',
     name: 'Git',
     group: 'tools',
-    blurb: 'Version control — tracking changes and keeping a history of the work.',
-    usedIn: [],
+    blurb: 'Version control: tracking changes and keeping a history of the work.',
   },
   {
     id: 'github',
     name: 'GitHub',
     group: 'tools',
-    blurb: 'Where the source code of every project lives.',
-    usedIn: [SUPERMART, MUSIC, TODOLY, LAWS],
+    blurb: 'Where the source code of each project is hosted.',
   },
   {
     id: 'vercel',
     name: 'Vercel',
     group: 'tools',
-    blurb: 'Where the live projects are deployed.',
-    usedIn: [SUPERMART, MUSIC, TODOLY, LAWS, GIN],
+    blurb: 'Where the live demos are deployed.',
   },
 ];
