@@ -29,6 +29,7 @@ export const PROFILE = {
   name: 'Abdul Khaliq',
   role: 'Frontend Developer',
   education: 'Intermediate (ICS), First Year',
+  taglineHighlight: 'React and Tailwind CSS',
   tagline: 'I build modern, responsive and interactive websites with React and Tailwind CSS.',
   /** The production address, used for the canonical link and the social sharing image. */
   siteUrl: 'https://best-portfolio-plum.vercel.app/',

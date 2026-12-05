@@ -22,7 +22,7 @@
   html {
     background: var(--color-bg);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden;
     overflow-x: clip;

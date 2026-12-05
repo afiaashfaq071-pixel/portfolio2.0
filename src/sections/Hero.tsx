@@ -4,7 +4,6 @@ import { PROFILE } from '../data/profile';
 import { EASE_OUT } from '../animations/variants';
 import { Container } from '../components/Container';
 import { LinkButton } from '../components/Button';
-import { Logo } from '../components/Logo';
 
 /** Short entrance for the hero copy. Starts immediately: there is no loading screen. */
 const rise = (delay: number) => ({
@@ -18,15 +17,9 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative flex min-h-dvh items-center pb-16 pt-28 md:pb-24 md:pt-32"
+      className="relative flex min-h-[calc(100dvh-3.5rem)] items-center py-14 md:min-h-[calc(100dvh-4rem)] md:py-20"
     >
       <Container>
-        <motion.div {...rise(0)} className="mb-8 flex items-center gap-4 md:mb-10">
-          <Logo decorative className="h-12 md:h-14" />
-          <span aria-hidden="true" className="h-px w-10 bg-peach" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:text-xs">Portfolio</span>
-        </motion.div>
-
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="min-w-0 lg:col-span-8">
             <motion.h1
@@ -47,7 +40,12 @@ export function Hero() {
 
           <div className="min-w-0 lg:col-span-4 lg:pb-3">
             <motion.p {...rise(0.18)} className="max-w-md text-base text-muted md:text-lg">
-              {PROFILE.tagline}
+              {PROFILE.tagline.split(PROFILE.taglineHighlight).map((part, i, all) => (
+                <span key={i}>
+                  {part}
+                  {i < all.length - 1 && <span className="text-peach">{PROFILE.taglineHighlight}</span>}
+                </span>
+              ))}
             </motion.p>
 
             <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3">

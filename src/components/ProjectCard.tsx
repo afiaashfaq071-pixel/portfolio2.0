@@ -42,7 +42,7 @@ export function ProjectCard({ project, index, highlighted = false }: ProjectCard
         ) : (
           <div aria-hidden="true" className="flex h-full flex-col justify-between p-5">
             <p className="truncate font-mono text-[11px] tracking-[0.1em] text-muted">{host}</p>
-            <p className="font-display text-[clamp(4.5rem,13vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-teal/25 transition-colors duration-300 group-hover:text-teal/45">
+            <p className="font-display text-[clamp(4.5rem,13vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-peach/30 transition-colors duration-300 group-hover:text-peach/55">
               {number}
             </p>
           </div>

@@ -38,7 +38,7 @@ src/
   data/         profile (text + contact links), projects, skills, tools, journey  <- edit content here
   pages/        ProjectArchive
   sections/     Hero, Work (archive entrance), Skills, Tools, Journey, About, Contact, Footer
-  components/   Navbar, Logo, ProjectCard, Button, SectionHeading, BrandIcons, ...
+  components/   Navbar (single sticky header: logo, PORTFOLIO, menu button), Logo, ProjectCard, Button, SectionHeading, BrandIcons, ...
   animations/   Reveal, shared easing
   hooks/        useActiveSection, useMediaQuery, useLockBodyScroll
   lib/          route (hash router), cn

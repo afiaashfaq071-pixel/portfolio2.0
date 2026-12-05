@@ -11,18 +11,18 @@ interface ProjectArchiveProps {
 /** The dedicated archive. It simply maps over the project data, so new projects appear on their own. */
 export function ProjectArchive({ focus }: ProjectArchiveProps) {
   return (
-    <section aria-labelledby="archive-title" className="pb-24 pt-28 md:pb-32 md:pt-36">
+    <section aria-labelledby="archive-title" className="pb-24 pt-12 md:pb-32 md:pt-16">
       <Container>
         <a
           href="#work"
-          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-teal"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-peach"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to home
         </a>
 
         <header className="mt-6 max-w-3xl">
-          <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:text-xs">
+          <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-peach md:text-xs">
             <span aria-hidden="true" className="h-px w-10 bg-peach" />
             {PROJECTS.length} projects
           </p>

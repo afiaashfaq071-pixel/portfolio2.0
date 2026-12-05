@@ -49,6 +49,7 @@ export function Skills() {
           id="skills-title"
           eyebrow="02 — Skills"
           title="What I build with."
+          accent="build"
           description="The technologies I work with, and where each one shows up in my projects."
         />
 

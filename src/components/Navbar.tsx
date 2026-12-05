@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE, getContact } from '../data/profile';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import { EASE_OUT } from '../animations/variants';
 import type { Route } from '../lib/route';
-import { cn } from '../lib/cn';
 import { Container } from './Container';
 import { GitHubIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
 import { Logo } from './Logo';
@@ -20,21 +18,12 @@ interface NavbarProps {
 
 export function Navbar({ route }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(SECTION_IDS, route.name);
-  const isDesktop = useMediaQuery('(min-width: 768px)');
 
   useLockBodyScroll(open);
 
   /** The archive page highlights "Projects"; the home page follows the scroll position. */
   const current = route.name === 'projects' ? 'work' : active;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -46,10 +35,6 @@ export function Navbar({ route }: NavbarProps) {
   }, [open]);
 
   useEffect(() => {
-    if (isDesktop) setOpen(false);
-  }, [isDesktop]);
-
-  useEffect(() => {
     setOpen(false);
   }, [route.name]);
 
@@ -59,50 +44,30 @@ export function Navbar({ route }: NavbarProps) {
 
   return (
     <>
-      <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300',
-          scrolled || open ? 'border-line bg-bg' : 'border-transparent bg-transparent',
-        )}
-      >
-        <Container className="flex h-16 items-center justify-between md:h-20">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
+        <Container className="flex h-14 items-center justify-between md:h-16">
           <a
             href="#top"
-            aria-label={`${PROFILE.name}, back to top`}
-            className="flex min-h-11 items-center gap-3"
-            onClick={() => setOpen(false)}
+            aria-label={`${PROFILE.name}, Portfolio, back to top`}
+            className="flex min-h-11 items-center gap-3 md:gap-4"
+            onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+              setOpen(false);
+              if (route.name === 'home') {
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+              }
+            }}
           >
-            <Logo decorative className="h-10 md:h-11" />
-            <span className="hidden font-display text-sm font-bold uppercase tracking-[0.18em] lg:inline">
-              {PROFILE.name}
-            </span>
+            <Logo decorative className="h-9 md:h-10" />
+            <span aria-hidden="true" className="h-5 w-px bg-peach" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-fg md:text-xs">Portfolio</span>
           </a>
-
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-6 lg:gap-9">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    aria-current={current === item.id ? 'true' : undefined}
-                    className="group relative flex min-h-11 items-center font-mono text-[12px] uppercase tracking-[0.16em] text-fg/70 transition-colors hover:text-fg aria-[current=true]:text-fg"
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-teal transition-transform duration-300 group-hover:scale-x-100 group-aria-[current=true]:scale-x-100"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
 
           <button
             type="button"
-            className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-teal md:hidden"
+            className="grid size-11 place-items-center rounded-full border border-fg/25 text-fg transition-colors hover:border-peach hover:text-peach focus-visible:border-peach"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="site-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((value) => !value)}
           >
@@ -110,20 +75,22 @@ export function Navbar({ route }: NavbarProps) {
           </button>
         </Container>
       </header>
+      {/* Reserves the fixed header's height so content never starts underneath it. */}
+      <div aria-hidden="true" className="h-14 md:h-16" />
 
       <AnimatePresence>
         {open && (
           <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-bg px-5 pb-10 pt-24 md:hidden"
+            id="site-menu"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg pb-10 pt-20 md:pt-24"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
           >
-            <nav aria-label="Mobile">
+            <nav aria-label="Primary" className="mx-auto w-full max-w-[90rem] px-5 md:px-10">
               <ul>
-                {NAV_ITEMS.map((item) => (
+                {NAV_ITEMS.map((item, index) => (
                   <li key={item.id}>
                     <a
                       href={item.href}
@@ -131,6 +98,9 @@ export function Navbar({ route }: NavbarProps) {
                       aria-current={current === item.id ? 'true' : undefined}
                       className="flex min-h-16 items-center border-b border-line py-3 font-display text-[clamp(1.75rem,8vw,2.5rem)] font-extrabold leading-none tracking-tight aria-[current=true]:text-teal"
                     >
+                      <span aria-hidden="true" className="mr-5 w-8 font-mono text-xs font-medium tracking-[0.2em] text-peach">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
                       {item.label}
                     </a>
                   </li>
@@ -138,7 +108,7 @@ export function Navbar({ route }: NavbarProps) {
               </ul>
             </nav>
 
-            <div className="mt-auto flex items-center justify-between pt-10">
+            <div className="mx-auto mt-auto flex w-full max-w-[90rem] items-center justify-between px-5 pt-10 md:px-10">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{PROFILE.role}</p>
               <div className="flex gap-3">
                 {[
@@ -152,7 +122,7 @@ export function Navbar({ route }: NavbarProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${PROFILE.name} on ${link.label}`}
-                    className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-teal hover:text-teal"
+                    className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-peach hover:text-peach"
                   >
                     {icon}
                   </a>

@@ -23,6 +23,7 @@ export function Contact() {
           id="contact-title"
           eyebrow="06 — Contact"
           title="Let's talk."
+          accent="talk"
           description="Have a project or an opportunity in mind? Reach me on whichever of these suits you."
         />
 
@@ -33,9 +34,9 @@ export function Contact() {
                 <a
                   href={link.href}
                   {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex min-h-24 items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-[border-color,transform] sm:p-5 duration-300 hover:-translate-y-0.5 hover:border-teal"
+                  className="group flex min-h-24 items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-[border-color,transform] sm:p-5 duration-300 hover:-translate-y-0.5 hover:border-peach"
                 >
-                  <span className="grid size-11 shrink-0 place-items-center sm:size-12 rounded-full border border-line text-teal transition-colors group-hover:border-teal group-hover:text-teal">
+                  <span className="grid size-11 shrink-0 place-items-center sm:size-12 rounded-full border border-peach/50 text-peach transition-colors group-hover:border-peach group-hover:bg-peach group-hover:text-bg">
                     {ICONS[link.id]}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -47,7 +48,7 @@ export function Contact() {
                   <ArrowUpRight
                     size={18}
                     aria-hidden="true"
-                    className="shrink-0 text-muted transition-colors group-hover:text-teal"
+                    className="shrink-0 text-muted transition-colors group-hover:text-peach"
                   />
                 </a>
               </li>
