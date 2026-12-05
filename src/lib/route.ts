@@ -16,10 +16,6 @@ export function parseRoute(hash: string): Route {
   return match ? { name: 'projects', focus: match[1] ?? null } : { name: 'home' };
 }
 
-export function projectHref(id?: string): string {
-  return id ? `#/projects/${id}` : '#/projects';
-}
-
 function subscribe(onChange: () => void): () => void {
   window.addEventListener('hashchange', onChange);
   return () => window.removeEventListener('hashchange', onChange);

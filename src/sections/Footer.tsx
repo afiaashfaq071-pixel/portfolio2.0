@@ -18,7 +18,7 @@ export function Footer() {
     <footer className="border-t border-line py-6">
       <Container className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
         <a href="#top" aria-label={`${PROFILE.name}, back to top`} className="flex min-h-11 items-center gap-3">
-          <Logo decorative className="size-9" />
+          <Logo decorative className="h-9" />
           <span className="font-display text-sm font-bold uppercase tracking-[0.18em]">{PROFILE.name}</span>
         </a>
 
@@ -32,7 +32,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${PROFILE.name} on ${link.label}`}
-                  className="grid size-11 place-items-center rounded-full text-fg/70 transition-colors hover:text-mint"
+                  className="grid size-11 place-items-center rounded-full text-fg/70 transition-colors hover:text-teal"
                 >
                   {icon}
                 </a>

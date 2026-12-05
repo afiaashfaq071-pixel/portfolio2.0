@@ -13,7 +13,7 @@ export function SectionHeading({ id, eyebrow, title, description, className }: S
   return (
     <header className={cn('max-w-3xl', className)}>
       <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:text-xs">
-        <span aria-hidden="true" className="h-px w-10 bg-teal" />
+        <span aria-hidden="true" className="h-px w-10 bg-peach" />
         {eyebrow}
       </p>
       <h2

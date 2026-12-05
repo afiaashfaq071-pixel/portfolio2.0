@@ -15,7 +15,7 @@ export function ProjectArchive({ focus }: ProjectArchiveProps) {
       <Container>
         <a
           href="#work"
-          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-mint"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-teal"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to home
@@ -23,7 +23,7 @@ export function ProjectArchive({ focus }: ProjectArchiveProps) {
 
         <header className="mt-6 max-w-3xl">
           <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:text-xs">
-            <span aria-hidden="true" className="h-px w-10 bg-teal" />
+            <span aria-hidden="true" className="h-px w-10 bg-peach" />
             {PROJECTS.length} projects
           </p>
           <h1

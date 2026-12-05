@@ -1,65 +1,73 @@
 import { ArrowRight } from 'lucide-react';
-import { PROJECTS, projectNumber } from '../data/projects';
 import { Reveal } from '../animations/Reveal';
 import { Container } from '../components/Container';
-import { SectionHeading } from '../components/SectionHeading';
 
 /**
- * The home page does not list projects. It offers one entrance to the project archive:
- * a panel of numbered tiles that lift slightly on hover, then a single click opens the archive.
+ * The home page never lists projects. It shows one entrance, an arched doorway whose two
+ * leaves part slightly on hover or focus, and a single link into the project archive.
+ * The link is stretched over the whole panel, so the entire entrance is clickable or tappable.
  */
 export function Work() {
-  const count = PROJECTS.length;
-
   return (
     <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-32">
       <Container>
-        <SectionHeading
-          id="work-title"
-          eyebrow="01 — Projects"
-          title="Every project in one archive."
-          description="Browse all of my projects with live demos, source code and the technologies behind each one."
-        />
-
-        <Reveal className="mt-12 md:mt-16">
-          <a
-            href="#/projects"
-            aria-label={`Enter the project archive: ${count} projects`}
-            className="group block rounded-[2rem] border border-line bg-surface p-6 transition-colors duration-300 hover:border-teal md:p-10"
-          >
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-              <div className="lg:col-span-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">Project archive</p>
-                <p className="mt-4 font-display text-[clamp(3rem,9vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.04em]">
-                  {String(count).padStart(2, '0')}
-                  <span className="mt-2 block text-[0.34em] font-bold uppercase tracking-[0.2em] text-teal">
-                    Projects
-                  </span>
+        <Reveal>
+          <div className="group relative overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 focus-within:border-teal hover:border-teal">
+            <div className="grid items-center gap-12 p-6 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-16">
+              <div className="min-w-0 lg:col-span-7">
+                <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:text-xs">
+                  <span aria-hidden="true" className="h-px w-10 bg-peach" />
+                  01 — Selected work
                 </p>
-                <span className="mt-9 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-teal px-6 py-3 text-sm font-bold tracking-wide text-bg transition-colors duration-200 group-hover:bg-mint">
-                  Enter the archive
+                <h2
+                  id="work-title"
+                  className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.035em]"
+                >
+                  A Collection of Things I&rsquo;ve Built.
+                </h2>
+                <p className="mt-5 max-w-md text-base text-muted md:text-lg">
+                  Explore a collection of websites and applications I&rsquo;ve designed and developed.
+                </p>
+
+                <a
+                  href="#/projects"
+                  className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-teal px-5 py-3.5 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-bg sm:px-7 sm:text-sm sm:tracking-[0.12em] transition-colors duration-200 after:absolute after:inset-0 after:content-[''] group-hover:bg-fg"
+                >
+                  Enter project archive
                   <ArrowRight
                     size={18}
                     aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-focus-within:translate-x-1"
                   />
-                </span>
+                </a>
               </div>
 
-              <ul aria-hidden="true" className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
-                {PROJECTS.map((project, i) => (
-                  <li
-                    key={project.id}
-                    className="flex aspect-[5/3] flex-col justify-between rounded-2xl border border-line bg-bg-2 p-3.5 transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 group-hover:border-teal/60 sm:aspect-[4/5] md:p-4"
-                    style={{ transitionDelay: `${i * 30}ms` }}
-                  >
-                    <span className="font-mono text-xs text-teal">{projectNumber(i)}</span>
-                    <span className="font-display text-sm font-bold leading-tight md:text-base">{project.name}</span>
-                  </li>
-                ))}
-              </ul>
+              {/* The doorway. Decorative only. */}
+              <div aria-hidden="true" className="mx-auto w-full max-w-[14rem] sm:max-w-[16rem] lg:col-span-5 lg:max-w-[18rem]">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border border-fg/25 bg-peach/30">
+                  {(['left', 'right'] as const).map((side) => (
+                    <div
+                      key={side}
+                      className={
+                        side === 'left'
+                          ? 'absolute inset-y-0 left-0 w-1/2 border-r border-fg/20 bg-bg-2 transition-transform duration-500 ease-out group-hover:-translate-x-[24%] group-focus-within:-translate-x-[24%]'
+                          : 'absolute inset-y-0 right-0 w-1/2 border-l border-fg/20 bg-bg-2 transition-transform duration-500 ease-out group-hover:translate-x-[24%] group-focus-within:translate-x-[24%]'
+                      }
+                    >
+                      <div className="absolute inset-x-5 bottom-6 top-[22%] border border-fg/10" />
+                      <span
+                        className={
+                          side === 'left'
+                            ? 'absolute right-3 top-1/2 size-1.5 rounded-full bg-peach'
+                            : 'absolute left-3 top-1/2 size-1.5 rounded-full bg-peach'
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </a>
+          </div>
         </Reveal>
       </Container>
     </section>

@@ -7,8 +7,8 @@ const BASE =
   'group inline-flex min-h-12 select-none items-center justify-center gap-2.5 rounded-full px-6 py-3 font-display text-sm font-bold tracking-wide transition-colors duration-200';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  solid: 'bg-teal text-bg hover:bg-mint',
-  outline: 'border border-fg/25 text-fg hover:border-mint hover:text-mint',
+  solid: 'bg-teal text-bg hover:bg-fg',
+  outline: 'border border-fg/25 text-fg hover:border-teal hover:text-teal',
 };
 
 interface LinkButtonProps {

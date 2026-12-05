@@ -11,6 +11,7 @@ import { Footer } from './sections/Footer';
 import { Hero } from './sections/Hero';
 import { Journey } from './sections/Journey';
 import { Skills } from './sections/Skills';
+import { Tools } from './sections/Tools';
 import { Work } from './sections/Work';
 
 const HOME_TITLE = `${PROFILE.name} — ${PROFILE.role}`;
@@ -65,6 +66,7 @@ export default function App() {
               <Hero />
               <Work />
               <Skills />
+              <Tools />
               <Journey />
               <About />
               <Contact />

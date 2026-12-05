@@ -5,37 +5,27 @@ import { SKILLS, SKILL_GROUPS, type Skill } from '../data/skills';
 import { projectsUsingSkill } from '../data/projects';
 import { Reveal } from '../animations/Reveal';
 import { EASE_OUT } from '../animations/variants';
-import { projectHref } from '../lib/route';
 import { Container } from '../components/Container';
 import { SectionHeading } from '../components/SectionHeading';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { cn } from '../lib/cn';
 
-/** What a skill is and, worked out from the project data, which projects show it. */
+/** What a skill is and how many projects show it (the names stay in the archive). */
 function SkillDetail({ skill, compact = false }: { skill: Skill; compact?: boolean }) {
-  const projects = projectsUsingSkill(skill.id);
+  const count = projectsUsingSkill(skill.id).length;
 
   return (
     <div>
       <p className={compact ? 'text-base text-muted' : 'text-lg text-muted md:text-xl'}>{skill.blurb}</p>
 
-      {projects.length > 0 && (
-        <div className="mt-6">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/60">Appears in</p>
-          <ul className="flex flex-wrap gap-2">
-            {projects.map((project) => (
-              <li key={project.id}>
-                <a
-                  href={projectHref(project.id)}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-teal/60 px-4 py-2 font-mono text-xs text-mint transition-colors hover:bg-teal hover:text-bg"
-                >
-                  {project.name}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {count > 0 && (
+        <a
+          href="#/projects"
+          className="group mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-teal transition-colors hover:text-fg"
+        >
+          Used in {count} {count === 1 ? 'project' : 'projects'}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
       )}
     </div>
   );
@@ -96,7 +86,7 @@ export function Skills() {
                             aria-hidden="true"
                             className={cn(
                               'shrink-0 transition-transform duration-300 lg:hidden',
-                              isActive && 'rotate-45 text-mint',
+                              isActive && 'rotate-45 text-teal',
                             )}
                           />
                         </button>
@@ -128,7 +118,7 @@ export function Skills() {
 
           {/* Desktop detail panel */}
           <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28 rounded-3xl border border-line bg-surface p-8 xl:p-10">
+            <div className="sticky top-28 rounded-2xl border border-line bg-surface p-8 xl:p-10">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{activeGroup?.label}</p>
               <p className="mt-4 font-display text-[clamp(2.25rem,3.8vw,3.5rem)] font-extrabold leading-[0.98] tracking-[-0.035em]">
                 {active.name}

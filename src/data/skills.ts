@@ -1,6 +1,6 @@
-export type SkillId = 'html5' | 'css3' | 'javascript' | 'react' | 'tailwind' | 'responsive' | 'git' | 'github' | 'vercel';
+export type SkillId = 'html5' | 'css3' | 'javascript' | 'react' | 'tailwind' | 'responsive';
 
-export type SkillGroupId = 'frontend' | 'tools';
+export type SkillGroupId = 'frontend';
 
 export interface SkillGroup {
   id: SkillGroupId;
@@ -17,7 +17,6 @@ export interface Skill {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   { id: 'frontend', label: 'Frontend Development' },
-  { id: 'tools', label: 'Development Tools' },
 ];
 
 /**
@@ -61,23 +60,5 @@ export const SKILLS: Skill[] = [
     name: 'Responsive Web Design',
     group: 'frontend',
     blurb: 'Layouts designed to work properly on phones, tablets and desktops.',
-  },
-  {
-    id: 'git',
-    name: 'Git',
-    group: 'tools',
-    blurb: 'Version control: tracking changes and keeping a history of the work.',
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    group: 'tools',
-    blurb: 'Where the source code of each project is hosted.',
-  },
-  {
-    id: 'vercel',
-    name: 'Vercel',
-    group: 'tools',
-    blurb: 'Where the live demos are deployed.',
   },
 ];

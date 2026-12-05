@@ -24,8 +24,8 @@ export function ProjectCard({ project, index, highlighted = false }: ProjectCard
       id={`project-${project.id}`}
       aria-labelledby={`project-title-${project.id}`}
       className={cn(
-        'group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-teal focus-within:border-teal',
-        highlighted ? 'border-mint' : 'border-line',
+        'group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-teal focus-within:border-teal',
+        highlighted ? 'border-peach' : 'border-line',
       )}
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-2">
@@ -51,7 +51,7 @@ export function ProjectCard({ project, index, highlighted = false }: ProjectCard
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.2em]">
-          <span className="text-teal">Project {number}</span>
+          <span className="text-peach">Project {number}</span>
           <span className="truncate text-muted">{project.category}</span>
         </div>
 

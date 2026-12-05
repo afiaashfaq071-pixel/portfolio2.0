@@ -38,3 +38,12 @@ export function WhatsAppIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Vercel mark: an upward triangle. */
+export function VercelIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 3 23 21H1z" />
+    </svg>
+  );
+}

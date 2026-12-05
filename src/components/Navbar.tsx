@@ -62,7 +62,7 @@ export function Navbar({ route }: NavbarProps) {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300',
-          scrolled || open ? 'border-line bg-bg/90 backdrop-blur-md' : 'border-transparent bg-transparent',
+          scrolled || open ? 'border-line bg-bg' : 'border-transparent bg-transparent',
         )}
       >
         <Container className="flex h-16 items-center justify-between md:h-20">
@@ -72,7 +72,7 @@ export function Navbar({ route }: NavbarProps) {
             className="flex min-h-11 items-center gap-3"
             onClick={() => setOpen(false)}
           >
-            <Logo decorative className="size-10 md:size-11" />
+            <Logo decorative className="h-10 md:h-11" />
             <span className="hidden font-display text-sm font-bold uppercase tracking-[0.18em] lg:inline">
               {PROFILE.name}
             </span>
@@ -90,7 +90,7 @@ export function Navbar({ route }: NavbarProps) {
                     {item.label}
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-mint transition-transform duration-300 group-hover:scale-x-100 group-aria-[current=true]:scale-x-100"
+                      className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-teal transition-transform duration-300 group-hover:scale-x-100 group-aria-[current=true]:scale-x-100"
                     />
                   </a>
                 </li>
@@ -100,7 +100,7 @@ export function Navbar({ route }: NavbarProps) {
 
           <button
             type="button"
-            className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-mint md:hidden"
+            className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-teal md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -152,7 +152,7 @@ export function Navbar({ route }: NavbarProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${PROFILE.name} on ${link.label}`}
-                    className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-mint hover:text-mint"
+                    className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-teal hover:text-teal"
                   >
                     {icon}
                   </a>

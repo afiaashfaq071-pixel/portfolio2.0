@@ -8,9 +8,8 @@
   --color-muted: #9da9a6;
   --color-line: rgb(239 234 233 / 0.12);
 
+  /* Brand: aqua is the main accent, warm white is the text colour, peach is a sparing second accent. */
   --color-teal: #27a390;
-  --color-mint: #3cebcf;
-  --color-soft: #3eceb9;
   --color-peach: #d5a288;
 
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -56,7 +55,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-mint);
+    outline: 2px solid var(--color-teal);
     outline-offset: 3px;
     border-radius: 4px;
   }

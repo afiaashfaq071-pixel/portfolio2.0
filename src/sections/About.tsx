@@ -9,7 +9,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-32">
       <Container>
-        <SectionHeading id="about-title" eyebrow="04 — About" title="Frontend developer, building in public." />
+        <SectionHeading id="about-title" eyebrow="05 — About" title="Frontend developer, building in public." />
 
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16">
           <Reveal className="space-y-6 lg:col-span-7">
@@ -24,7 +24,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <dl className="rounded-3xl border border-line bg-surface p-6 md:p-8">
+            <dl className="rounded-2xl border border-line bg-surface p-6 md:p-8">
               {ABOUT_FACTS.map((fact) => (
                 <div key={fact.label} className="border-b border-line py-4 first:pt-0 last:border-b-0 last:pb-0">
                   <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.25em] text-teal">{fact.label}</dt>
