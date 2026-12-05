@@ -1,6 +1,6 @@
-# Abdul Khaliq — Portfolio
+# Abdul Khaliq: Portfolio
 
-A cinematic, interactive frontend portfolio built with **React 19, TypeScript, Tailwind CSS v4, Framer Motion and Lucide React** (Vite).
+A dark, teal-accented frontend portfolio built with **React 19, TypeScript, Tailwind CSS v4, Framer Motion and Lucide React** (Vite).
 
 ## Run it
 
@@ -15,41 +15,50 @@ Requires Node 20 or newer.
 
 ## Deploy (Vercel)
 
-Import the repository on Vercel. It detects Vite automatically (build command `npm run build`, output `dist`).
+Import the repository on Vercel. It detects Vite automatically (build command `npm run build`, output `dist`). The site uses hash routes (`#/projects`), so no rewrite rules are needed.
 
-## The 5 things to fill in
+## What is on the site
 
-Everything personal lives in **`src/data/profile.ts`**. Nothing is invented — anything left empty is shown as a clearly marked placeholder.
+- **Home**: hero, a single entrance to the project archive, skills, a short journey, about and contact.
+- **Project archive** (`#/projects`): one numbered card per project (PROJECT 01, 02, ...) with a description, the technologies used, a live demo link and a GitHub link. `#/projects/<id>` opens the archive at that project.
+- **Contact**: clickable email, phone, WhatsApp, Instagram and GitHub links. There is no contact form.
+- No intro loader, no italics, no custom cursor.
 
-| What | Where | Until you add it |
-| --- | --- | --- |
-| Your photo | Save as `public/portrait.jpg` (portrait, about 800 × 1000) | An "AK" monogram is shown |
-| Email | `PROFILE.contact.email` | Placeholder shown, "Email me" scrolls to the form |
-| Phone | `PROFILE.contact.phone` | Placeholder shown |
-| Instagram | `PROFILE.socials.instagram` (username or full URL) | Placeholder shown, footer icon hidden |
-| Contact form delivery | `PROFILE.contact.formEndpoint` (e.g. a Formspree URL) | Uses your email (mailto) once set; otherwise tells the visitor it is not connected |
+## Adding a project
 
-Also recommended: add real screenshots to `public/screenshots/` (`supermart.jpg`, `music-hub.jpg`, `todoly.jpg`, `forty-eight-laws.jpg`, `gin-wingfield.jpg`, about 1400 × 900). If they are missing, the site tries a free automatic screenshot of each live site, and then falls back to each project's own designed artwork.
+Append one object to `ALL_PROJECTS` in `src/data/projects.ts`. The archive, the numbering, the home entrance and the "Appears in" links in Skills all update by themselves. Entries with `published: false` stay in the file but are not shown.
 
-The technology stack for **48 Laws** and **Gin Wingfield Designs** was not provided, so their stack rows are hidden. Add them in `src/data/projects.ts` (`stack: [...]`).
+**Screenshots (optional):** save an image named after the project `id` (for example `supermart.jpg`) in `src/assets/screenshots/`. It is bundled with the site and shown on the card automatically. Without a file the card shows a numbered tile. See `src/assets/screenshots/README.md` for the file names.
 
-**Gin Wingfield Designs — temporary GitHub link:** its GitHub button currently points to your GitHub profile. When the repository exists, replace `githubUrl` for `gin-wingfield` in `src/data/projects.ts` (search for `TEMPORARY`).
-
-## Structure
+## Where things live
 
 ```
 src/
-  animations/   Reveal, SplitText, ScrollWords, Marquee, shared easings
-  components/   Navbar, Loader, CustomCursor, Magnetic, Button, ContactForm, …
-    projects/   Door, DoorArt, ProjectModal, ProjectPreview, ProjectBackdrop
-  context/      ProjectViewerContext (opens the project presentation from anywhere)
-  data/         profile, projects, skills, journey  ← edit content here
-  hooks/        useMediaQuery, useActiveSection, useLockBodyScroll, …
-  sections/     Hero, Work, Skills, Journey, About, Contact, Footer
+  data/         profile (text + contact links), projects, skills, journey  <- edit content here
+  pages/        ProjectArchive
+  sections/     Hero, Work (archive entrance), Skills, Journey, About, Contact, Footer
+  components/   Navbar, Logo, ProjectCard, Button, SectionHeading, BrandIcons, ...
+  animations/   Reveal, shared easing
+  hooks/        useActiveSection, useMediaQuery, useLockBodyScroll
+  lib/          route (hash router), cn
+public/
+  favicon.svg, favicon-32.png, apple-touch-icon.png, icon-*.png, og-image.png
+  brand/        the AK logo as SVG: teal, dark and light badges, and white / black marks
 ```
+
+## Brand
+
+| Colour | Hex | Use |
+| --- | --- | --- |
+| Primary Teal | `#27A390` | main accent, buttons |
+| Mint | `#3CEBCF` | hover and interactive details |
+| Soft Teal | `#3ECEB9` | reserved secondary accent |
+| Warm White | `#EFEAE9` | text |
+| Peach | `#D5A288` | reserved, used sparingly |
+
+The AK monogram in `src/components/Logo.tsx` and `public/brand/` is a vector trace of the supplied logo, shown inside a round badge.
 
 ## Notes
 
-- Custom cursor only runs on desktop with a mouse; touch devices get a swipe row of doors where the centred door opens by itself.
-- `prefers-reduced-motion` is respected (loader, text reveals, parallax, magnetic buttons and cursor are simplified or disabled).
-- The timeline is deliberately undated so nothing unverifiable is claimed. Add real dates in `src/data/journey.ts` if you want them.
+- `prefers-reduced-motion` is respected.
+- Production URL used for the canonical link and social image: `https://best-portfolio-plum.vercel.app/` (set in `index.html` and `src/data/profile.ts`). Change both if the domain changes.
