@@ -1,95 +1,89 @@
 /**
- * Everything personal lives here. Edit this one file to update the site.
- *
- * Leave `email`, `phone` and `instagram` empty until you are ready — the site
- * shows them as clearly marked placeholders and nothing is invented.
+ * Everything personal lives here. Edit this one file to update the site's text and contact details.
  */
 
 export interface NavItem {
   id: string;
   label: string;
+  /** Where the link goes. Page sections use `#id`; the archive uses the hash route. */
+  href: string;
 }
 
-export interface ContactConfig {
-  /** e.g. "you@example.com". Empty = shown as a placeholder. */
-  email: string;
-  /** e.g. "+92 300 0000000". Empty = shown as a placeholder. */
-  phone: string;
-  /** Optional Formspree / Web3Forms style endpoint. Empty = the form uses your email (mailto). */
-  formEndpoint: string;
+export type ContactId = 'email' | 'phone' | 'whatsapp' | 'instagram' | 'github';
+
+export interface ContactLink {
+  id: ContactId;
+  label: string;
+  /** What the visitor reads. */
+  display: string;
+  href: string;
+  /** Opens in a new tab (everything except mailto: and tel:). */
+  external: boolean;
 }
 
-export interface SocialConfig {
-  github: string;
-  /** Either a username ("yourname") or a full URL. Empty = shown as a placeholder. */
-  instagram: string;
-}
+const EMAIL = 'abdulkhaliqdev9@gmail.com';
+/** International format, digits only (Pakistan +92). Used for tel: and wa.me links. */
+const PHONE_DIGITS = '923418479866';
 
-export interface Profile {
-  name: string;
-  role: string;
-  education: string;
-  tagline: string;
-  philosophy: string;
-  footerTagline: string;
-  positioning: string;
-  /** Put your photo at public/portrait.jpg (portrait orientation, ~800 x 1000). */
-  portrait: string;
-  contact: ContactConfig;
-  socials: SocialConfig;
-}
-
-export const PROFILE: Profile = {
+export const PROFILE = {
   name: 'Abdul Khaliq',
   role: 'Frontend Developer',
   education: 'Intermediate (ICS), First Year',
-  tagline: 'Turning ideas into interactive digital experiences.',
-  philosophy: 'Dreaming high. Building higher.',
-  footerTagline: 'Designed with creativity. Built with code.',
-  positioning:
-    'A passionate beginner frontend developer focused on building modern, responsive, interactive, and visually impressive websites.',
-  portrait: '/portrait.jpg',
-  contact: {
-    email: '',
-    phone: '',
-    formEndpoint: '',
-  },
-  socials: {
-    github: 'https://github.com/afiaashfaq071-pixel',
-    instagram: '',
-  },
-};
+  taglineHighlight: 'React and Tailwind CSS',
+  tagline: 'I build modern, responsive and interactive websites with React and Tailwind CSS.',
+  /** The production address, used for the canonical link and the social sharing image. */
+  siteUrl: 'https://best-portfolio-plum.vercel.app/',
+} as const;
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'work', label: 'Work' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'work', label: 'Projects', href: '#/projects' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'journey', label: 'Journey', href: '#journey' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export const ABOUT_PARAGRAPHS: string[] = [
-  "I'm Abdul Khaliq, an aspiring frontend developer who enjoys transforming ideas into beautiful, functional digital experiences.",
-  'I believe great websites are not just about writing code. They are about creating experiences that people remember.',
-  "I'm continuously learning, experimenting with modern technologies, and building projects that challenge my creativity and technical abilities.",
-  'My ambition is simple: Dream big, build consistently, and create something meaningful.',
+  "I'm Abdul Khaliq, a frontend developer focused on building modern, responsive and interactive websites.",
+  'I work with HTML, CSS, JavaScript, React and Tailwind CSS. Every project I build is deployed on Vercel and its code is public on GitHub, so you can open it and see how it works.',
+  "I'm studying Intermediate (ICS) alongside coding, and I treat each project as a chance to build something better than the last.",
 ];
 
-export function hasValue(value: string): boolean {
-  return value.trim().length > 0;
-}
+export const ABOUT_FACTS: Array<{ label: string; value: string }> = [
+  { label: 'Role', value: PROFILE.role },
+  { label: 'Focus', value: 'Responsive, interactive websites' },
+  { label: 'Stack', value: 'React, Tailwind CSS, JavaScript' },
+  { label: 'Education', value: PROFILE.education },
+];
 
-export function getEmailHref(): string {
-  return hasValue(PROFILE.contact.email) ? `mailto:${PROFILE.contact.email.trim()}` : '#contact-form';
-}
+export const CONTACT_LINKS: ContactLink[] = [
+  { id: 'email', label: 'Email', display: EMAIL, href: `mailto:${EMAIL}`, external: false },
+  { id: 'phone', label: 'Phone', display: '+92 341 8479866', href: `tel:+${PHONE_DIGITS}`, external: false },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    display: 'Message on WhatsApp',
+    href: `https://wa.me/${PHONE_DIGITS}`,
+    external: true,
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    display: '@abdul_khaliq1126',
+    href: 'https://www.instagram.com/abdul_khaliq1126?bqrl=MWw3NzJ2ZTF6MjRsOA==',
+    external: true,
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    display: 'afiaashfaq071-pixel',
+    href: 'https://github.com/afiaashfaq071-pixel',
+    external: true,
+  },
+];
 
-export function getPhoneHref(): string {
-  return hasValue(PROFILE.contact.phone) ? `tel:${PROFILE.contact.phone.replace(/[^\d+]/g, '')}` : '';
-}
-
-export function getInstagramHref(): string {
-  const raw = PROFILE.socials.instagram.trim();
-  if (!raw) return '';
-  if (/^https?:\/\//i.test(raw)) return raw;
-  return `https://www.instagram.com/${raw.replace(/^@/, '')}`;
+export function getContact(id: ContactId): ContactLink {
+  const link = CONTACT_LINKS.find((item) => item.id === id);
+  if (!link) throw new Error(`Unknown contact id: ${id}`);
+  return link;
 }

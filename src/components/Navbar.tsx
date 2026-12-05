@@ -1,36 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, PROFILE } from '../data/profile';
+import { NAV_ITEMS, PROFILE, getContact } from '../data/profile';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
-import { useMediaQuery } from '../hooks/useMediaQuery';
-import { EASE_CINE, EASE_OUT } from '../animations/variants';
-import { cn } from '../lib/cn';
+import { EASE_OUT } from '../animations/variants';
+import type { Route } from '../lib/route';
 import { Container } from './Container';
-import { GitHubIcon } from './BrandIcons';
+import { GitHubIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
+import { Logo } from './Logo';
 
-const SECTION_IDS: readonly string[] = ['top', ...NAV_ITEMS.map((item) => item.id)];
+const SECTION_IDS: readonly string[] = NAV_ITEMS.map((item) => item.id);
 
 interface NavbarProps {
-  /** Slides the bar in once the intro curtain opens. */
-  play: boolean;
+  route: Route;
 }
 
-export function Navbar({ play }: NavbarProps) {
+export function Navbar({ route }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const active = useActiveSection(SECTION_IDS);
-  const isDesktop = useMediaQuery('(min-width: 768px)');
+  const active = useActiveSection(SECTION_IDS, route.name);
 
   useLockBodyScroll(open);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  /** The archive page highlights "Projects"; the home page follows the scroll position. */
+  const current = route.name === 'projects' ? 'work' : active;
 
   useEffect(() => {
     if (!open) return;
@@ -42,114 +35,99 @@ export function Navbar({ play }: NavbarProps) {
   }, [open]);
 
   useEffect(() => {
-    if (isDesktop) setOpen(false);
-  }, [isDesktop]);
+    setOpen(false);
+  }, [route.name]);
+
+  const github = getContact('github');
+  const instagram = getContact('instagram');
+  const whatsapp = getContact('whatsapp');
 
   return (
     <>
-      <motion.header
-        initial={{ y: -90, opacity: 0 }}
-        animate={play ? { y: 0, opacity: 1 } : { y: -90, opacity: 0 }}
-        transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.5 }}
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500',
-          scrolled && !open
-            ? 'border-white/10 bg-bg/75 backdrop-blur-xl'
-            : 'border-transparent bg-transparent',
-        )}
-      >
-        <Container className="flex h-16 items-center justify-between md:h-20">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
+        <Container className="flex h-14 items-center justify-between md:h-16">
           <a
             href="#top"
-            aria-label={`${PROFILE.name} — back to top`}
-            className="flex items-baseline gap-3"
-            onClick={() => setOpen(false)}
+            aria-label={`${PROFILE.name}, Portfolio, back to top`}
+            className="flex min-h-11 items-center gap-3 md:gap-4"
+            onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+              setOpen(false);
+              if (route.name === 'home') {
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+              }
+            }}
           >
-            <span className="font-display text-2xl font-extrabold tracking-tight">
-              AK<span className="text-ember">.</span>
-            </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.25em] text-muted sm:inline">
-              {PROFILE.name}
-            </span>
+            <Logo decorative className="h-9 md:h-10" />
+            <span aria-hidden="true" className="h-5 w-px bg-peach" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-fg md:text-xs">Portfolio</span>
           </a>
-
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-9">
-              {NAV_ITEMS.map((item, i) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={active === item.id ? 'true' : undefined}
-                    className="group relative block py-2 font-mono text-[12px] uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-white aria-[current=true]:text-white"
-                  >
-                    <span className="mr-2 text-ember/80">0{i + 1}</span>
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-ember transition-transform duration-500 ease-out-expo group-hover:scale-x-100 group-aria-[current=true]:scale-x-100"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
 
           <button
             type="button"
-            className="grid size-12 place-items-center rounded-full border border-white/15 transition-colors hover:bg-white/5 md:hidden"
+            className="grid size-11 place-items-center rounded-full border border-fg/25 text-fg transition-colors hover:border-peach hover:text-peach focus-visible:border-peach"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="site-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </Container>
-      </motion.header>
+      </header>
+      {/* Reserves the fixed header's height so content never starts underneath it. */}
+      <div aria-hidden="true" className="h-14 md:h-16" />
 
       <AnimatePresence>
         {open && (
           <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-bg px-5 pb-10 pt-28 md:hidden"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.7, ease: EASE_CINE }}
+            id="site-menu"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg pb-10 pt-20 md:pt-24"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
           >
-            <nav aria-label="Mobile">
+            <nav aria-label="Primary" className="mx-auto w-full max-w-[90rem] px-5 md:px-10">
               <ul>
-                {NAV_ITEMS.map((item, i) => (
-                  <motion.li
-                    key={item.id}
-                    initial={{ y: 40, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.25 + i * 0.07 }}
-                  >
+                {NAV_ITEMS.map((item, index) => (
+                  <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={item.href}
                       onClick={() => setOpen(false)}
-                      className="flex min-h-16 items-baseline gap-4 border-b border-white/10 py-4 font-display text-[clamp(2.25rem,11vw,3.5rem)] font-extrabold leading-none tracking-tight"
+                      aria-current={current === item.id ? 'true' : undefined}
+                      className="flex min-h-16 items-center border-b border-line py-3 font-display text-[clamp(1.75rem,8vw,2.5rem)] font-extrabold leading-none tracking-tight aria-[current=true]:text-teal"
                     >
-                      <span className="font-mono text-xs font-normal text-ember">0{i + 1}</span>
+                      <span aria-hidden="true" className="mr-5 w-8 font-mono text-xs font-medium tracking-[0.2em] text-peach">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
                       {item.label}
                     </a>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
 
-            <div className="mt-auto flex items-center justify-between pt-10">
-              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{PROFILE.role}</p>
-              <a
-                href={PROFILE.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abdul Khaliq on GitHub"
-                className="grid size-12 place-items-center rounded-full border border-white/15 transition-colors hover:bg-white/5"
-              >
-                <GitHubIcon className="size-5" />
-              </a>
+            <div className="mx-auto mt-auto flex w-full max-w-[90rem] items-center justify-between px-5 pt-10 md:px-10">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{PROFILE.role}</p>
+              <div className="flex gap-3">
+                {[
+                  { link: github, icon: <GitHubIcon className="size-5" /> },
+                  { link: instagram, icon: <InstagramIcon className="size-5" /> },
+                  { link: whatsapp, icon: <WhatsAppIcon className="size-5" /> },
+                ].map(({ link, icon }) => (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${PROFILE.name} on ${link.label}`}
+                    className="grid size-12 place-items-center rounded-full border border-fg/20 transition-colors hover:border-peach hover:text-peach"
+                  >
+                    {icon}
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}

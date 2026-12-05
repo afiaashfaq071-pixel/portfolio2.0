@@ -1,182 +1,143 @@
-export type ProjectId = 'supermart' | 'music-hub' | 'todoly' | 'forty-eight-laws' | 'gin-wingfield';
-
-/** How the project title is typeset — gives every project its own voice. */
-export type TitleFont = 'display' | 'wide' | 'mono' | 'serif' | 'airy';
-
-export interface ProjectTheme {
-  bg: string;
-  surface: string;
-  fg: string;
-  muted: string;
-  accent: string;
-  accent2: string;
-  titleFont: TitleFont;
-}
-
-export interface Project {
-  id: ProjectId;
-  index: string;
-  name: string;
-  category: string;
-  description: string;
-  /** Technologies as provided. Leave empty and the stack row is simply not shown. */
-  stack: string[];
-  liveUrl: string;
-  githubUrl: string;
-  /** Image sources tried in order; the first one that loads is used. */
-  screenshots: string[];
-  /** Visual direction, in my own words. */
-  visual: string;
-  theme: ProjectTheme;
-}
+import type { SkillId } from './skills';
 
 /**
- * Screenshot sources, tried in order:
- *  1. a file you add yourself at public/screenshots/<slug>.jpg  (best quality, recommended)
- *  2. a free automatic screenshot of the live site
- *  3. a second automatic screenshot service
- * If all fail, the project's designed artwork is shown instead.
+ * The project archive reads from this list. To add a project, append one object below:
+ * the archive, the numbering (PROJECT 01, 02, ...), the home entrance and the Skills
+ * "Appears in" links all update by themselves.
+ *
+ * Every entry was checked against its own repository (README, package.json and source).
+ * Optional screenshot: save an image named after the project `id` in src/assets/screenshots/
+ * (for example `supermart.jpg`) and it appears on the card automatically.
  */
-function screenshotSources(slug: string, liveUrl: string): string[] {
-  return [
-    `/screenshots/${slug}.jpg`,
-    `https://api.microlink.io/?url=${encodeURIComponent(liveUrl)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1366&viewport.height=860`,
-    `https://image.thum.io/get/width/1400/crop/900/${liveUrl}`,
-  ];
+export interface Project {
+  /** Lowercase, no spaces. Used for links (#/projects/<id>) and the screenshot file name. */
+  id: string;
+  name: string;
+  category: string;
+  /** One or two sentences describing only what the project really does. */
+  description: string;
+  /** Technologies actually used, as shown on the card. */
+  stack: string[];
+  /** Skills (from data/skills.ts) this project demonstrates. */
+  skills: SkillId[];
+  liveUrl: string;
+  githubUrl?: string;
+  /** Set to false to keep an entry in this file without showing it on the site. */
+  published: boolean;
 }
 
-const SUPERMART_URL = 'https://alihassansuperstore.vercel.app/';
-const MUSIC_URL = 'https://music-hub-omega-livid.vercel.app/';
-const TODOLY_URL = 'https://project-todoly.vercel.app/';
-const LAWS_URL = 'https://laws-ashen.vercel.app/';
-const GIN_URL = 'https://gin-filed.vercel.app/';
-
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     id: 'supermart',
-    index: '01',
     name: 'Ali Hassan Supermart',
-    category: 'E-commerce demo',
+    category: 'E-commerce',
     description:
-      'A modern grocery e-commerce demonstration website featuring product categories, shopping cart functionality, and a responsive shopping experience.',
-    stack: ['React', 'Tailwind CSS', 'JavaScript'],
-    liveUrl: SUPERMART_URL,
+      'A grocery storefront with product search, filters and sorting, a cart and wishlist, checkout and a demo admin dashboard.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Framer Motion'],
+    skills: ['javascript', 'react', 'tailwind'],
+    liveUrl: 'https://alihassansuperstore.vercel.app/',
     githubUrl: 'https://github.com/afiaashfaq071-pixel/store',
-    screenshots: screenshotSources('supermart', SUPERMART_URL),
-    visual:
-      'A premium grocery shopping interface with attractive product imagery and a polished e-commerce presentation.',
-    theme: {
-      bg: '#0b1710',
-      surface: '#12261a',
-      fg: '#f6efdc',
-      muted: '#a8b8a6',
-      accent: '#41c878',
-      accent2: '#ff8a3d',
-      titleFont: 'display',
-    },
+    published: true,
   },
   {
     id: 'music-hub',
-    index: '02',
     name: 'Music Hub',
-    category: 'Music-themed web experience',
+    category: 'Web app',
     description:
-      'A custom music-themed web experience with a modern dark interface and an immersive visual identity.',
+      'A music player interface with a song library, trending songs, popular artists, search and playback controls.',
     stack: ['HTML', 'CSS', 'JavaScript'],
-    liveUrl: MUSIC_URL,
+    skills: ['html5', 'css3', 'javascript'],
+    liveUrl: 'https://music-hub-omega-livid.vercel.app/',
     githubUrl: 'https://github.com/afiaashfaq071-pixel/Music-Hub',
-    screenshots: screenshotSources('music-hub', MUSIC_URL),
-    visual: 'Dark cinematic music atmosphere, creative typography, and sophisticated purple accents.',
-    theme: {
-      bg: '#0a0610',
-      surface: '#160c24',
-      fg: '#f3ecff',
-      muted: '#a99bc4',
-      accent: '#b794f6',
-      accent2: '#7c4dff',
-      titleFont: 'wide',
-    },
+    published: true,
   },
   {
     id: 'todoly',
-    index: '03',
     name: 'Todoly',
-    category: 'Task management app',
-    description:
-      'A modern task management application designed to help users organize and manage their daily tasks.',
-    stack: ['React', 'Tailwind CSS', 'JavaScript'],
-    liveUrl: TODOLY_URL,
+    category: 'Productivity app',
+    description: 'A task manager for adding, editing and deleting tasks, with your list saved in the browser.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript'],
+    skills: ['javascript', 'react', 'tailwind'],
+    liveUrl: 'https://project-todoly.vercel.app/',
     githubUrl: 'https://github.com/afiaashfaq071-pixel/Project-Todoly',
-    screenshots: screenshotSources('todoly', TODOLY_URL),
-    visual: 'Minimal, premium, dark interface with modern glass effects and elegant interactions.',
-    theme: {
-      bg: '#090e10',
-      surface: '#121b1e',
-      fg: '#eefafa',
-      muted: '#8ea5a8',
-      accent: '#7ee6d3',
-      accent2: '#38bdf8',
-      titleFont: 'mono',
-    },
+    published: true,
   },
   {
-    id: 'forty-eight-laws',
-    index: '04',
-    name: '48 Laws',
-    category: 'Interactive learning experience',
+    id: 'laws',
+    name: '48 Laws of Power',
+    category: 'Study guide',
     description:
-      'An interactive learning experience presenting the 48 Laws with search functionality, progress tracking, and learning controls.',
-    // The technology stack for this project was not provided — add it here when ready,
-    // e.g. ['React', 'Tailwind CSS']. While empty, the stack row is hidden.
-    stack: [],
-    liveUrl: LAWS_URL,
-    githubUrl: 'https://github.com/afiaashfaq071-pixel/laws',
-    screenshots: screenshotSources('forty-eight-laws', LAWS_URL),
-    visual:
-      'Elegant editorial design with a sophisticated dark theme, readable typography, and interactive learning elements.',
-    theme: {
-      bg: '#0d0808',
-      surface: '#1a0e0e',
-      fg: '#f1e7d6',
-      muted: '#b3a28a',
-      accent: '#c9a45c',
-      accent2: '#8f2d3a',
-      titleFont: 'serif',
-    },
+      'A dark, searchable study guide to the 48 Laws of Power with explanations, examples and a progress tracker.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    skills: ['html5', 'css3', 'javascript'],
+    liveUrl: 'https://laws-ashen.vercel.app/',
+    githubUrl: 'https://github.com/afiaashfaq071-pixel/Laws',
+    published: true,
+  },
+  {
+    id: 'catalogue',
+    name: 'Catalogue',
+    category: 'Dashboard',
+    description:
+      'The frontend of an AI product photography and e-commerce studio, with a design system, navigation and dashboard. Later phases are not built yet.',
+    stack: ['React', 'Tailwind CSS', 'React Router', 'Framer Motion'],
+    skills: ['react', 'tailwind'],
+    liveUrl: 'https://catalogra-six.vercel.app/',
+    githubUrl: 'https://github.com/afiaashfaq071-pixel/framewell-studio',
+    published: true,
+  },
+  {
+    id: 'gulshan-banquet-hall',
+    name: 'Gulshan Banquet Hall',
+    category: 'Business website',
+    description:
+      'A website for a banquet hall in Sialkot with venues, services, events, a photo gallery, FAQs and a booking enquiry form.',
+    stack: ['React', 'Tailwind CSS'],
+    skills: ['react', 'tailwind'],
+    liveUrl: 'https://hall2-neon.vercel.app/',
+    githubUrl: 'https://github.com/afiaashfaq071-pixel/hall2',
+    published: true,
+  },
+  {
+    id: 'al-rasheed-palace',
+    name: 'Al-Rasheed Palace',
+    category: 'Business website',
+    description: 'A single-page website for an event venue with an events showcase, venue highlights and a photo gallery.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+    skills: ['react', 'tailwind'],
+    liveUrl: 'https://palace-three.vercel.app/',
+    githubUrl: 'https://github.com/afiaashfaq071-pixel/palace',
+    published: true,
   },
   {
     id: 'gin-wingfield',
-    index: '05',
     name: 'Gin Wingfield Designs',
-    category: 'Landscape studio website',
-    // Wording is based on the site's own page title and description. Edit it freely.
+    category: 'Business website',
     description:
-      'A website for a landscape design studio in Dubai, presenting its services: garden design, outdoor living spaces, water features, irrigation and 3D renderings.',
-    // The technology stack for this project was not provided — add it here when ready,
-    // e.g. ['React', 'Tailwind CSS']. While empty, the stack row is hidden.
-    stack: [],
-    liveUrl: GIN_URL,
-    // TEMPORARY: this points to the GitHub profile until the repository link is available.
-    // Replace it with the repository URL, e.g. 'https://github.com/afiaashfaq071-pixel/<repo>'.
-    githubUrl: 'https://github.com/afiaashfaq071-pixel',
-    screenshots: screenshotSources('gin-wingfield', GIN_URL),
-    visual: 'A dark, near-black green colour scheme that suits a landscape and garden design studio.',
-    theme: {
-      bg: '#101310',
-      surface: '#1b231c',
-      fg: '#eef3ea',
-      muted: '#9fae9c',
-      accent: '#b7d9a8',
-      accent2: '#e6d3a3',
-      titleFont: 'airy',
-    },
+      'A cinematic website for a landscape design studio in Dubai, covering its services, projects and an enquiry form.',
+    stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Express'],
+    skills: ['react', 'tailwind'],
+    liveUrl: 'https://gin-filed.vercel.app/',
+    githubUrl: 'https://github.com/afiaashfaq071-pixel/gin-filed',
+    published: true,
+  },
+  {
+    id: 'atmosphere',
+    name: 'Atmosphere',
+    category: 'Weather app',
+    description:
+      'A worldwide weather dashboard powered by Open-Meteo, with city search, hourly and 7-day forecasts, favourites and city comparison.',
+    stack: ['React', 'Tailwind CSS', 'Open-Meteo API'],
+    skills: ['react', 'tailwind'],
+    liveUrl: 'https://weather-sandy-sigma-39.vercel.app/',
+    githubUrl: 'https://github.com/afiaashfaq071-pixel/weather',
+    published: true,
   },
 ];
 
-export function getProject(id: ProjectId): Project {
-  const project = PROJECTS.find((p) => p.id === id);
-  if (!project) {
-    throw new Error(`Unknown project id: ${id}`);
-  }
-  return project;
+/** The projects visitors see, in archive order. */
+export const PROJECTS: Project[] = ALL_PROJECTS.filter((project) => project.published);
+
+export function projectsUsingSkill(skill: SkillId): Project[] {
+  return PROJECTS.filter((project) => project.skills.includes(skill));
 }

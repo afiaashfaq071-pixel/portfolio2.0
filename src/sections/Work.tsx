@@ -1,64 +1,73 @@
-import { useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
-import { PROJECTS, type ProjectId } from '../data/projects';
+import { ArrowRight } from 'lucide-react';
 import { Reveal } from '../animations/Reveal';
 import { Container } from '../components/Container';
-import { SectionHeading } from '../components/SectionHeading';
-import { Door } from '../components/projects/Door';
-import { useProjectViewer } from '../context/ProjectViewerContext';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 
-/** The experimental gallery: one door per project. */
+/**
+ * The home page never lists projects. It shows one entrance, an arched doorway whose two
+ * leaves part slightly on hover or focus, and a single link into the project archive.
+ * The link is stretched over the whole panel, so the entire entrance is clickable or tappable.
+ */
 export function Work() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const armed = useInView(sectionRef, { once: true, margin: '300px 0px' });
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
-  const [activeId, setActiveId] = useState<ProjectId | null>(null);
-  const { openProject } = useProjectViewer();
-
   return (
-    <section id="work" ref={sectionRef} aria-labelledby="work-title" className="relative py-24 md:py-36">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-3/5"
-        style={{ background: 'radial-gradient(60% 50% at 50% 0%, rgb(232 184 109 / 0.08), transparent)' }}
-      />
+    <section id="work" aria-labelledby="work-title" className="relative py-14 md:py-20">
+      <Container>
+        <Reveal>
+          <div className="group relative overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 focus-within:border-peach hover:border-peach">
+            <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-16">
+              <div className="min-w-0 lg:col-span-7">
+                <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-peach md:text-xs">
+                  <span aria-hidden="true" className="h-px w-10 bg-peach" />
+                  01 — Selected work
+                </p>
+                <h2
+                  id="work-title"
+                  className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.035em]"
+                >
+                  A Collection of Things I&rsquo;ve <span className="text-peach">Built.</span>
+                </h2>
+                <p className="mt-5 max-w-md text-base text-muted md:text-lg">
+                  Explore a collection of websites and applications I&rsquo;ve designed and developed.
+                </p>
 
-      <Container className="relative">
-        <SectionHeading
-          id="work-title"
-          eyebrow="01 — Selected work"
-          title="Five projects. Five doors."
-          accent={['doors']}
-          description="Each door leads into one project I built. Step inside to see what it is, how it was made and where to find it live."
-        />
+                <a
+                  href="#/projects"
+                  className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-teal px-5 py-3.5 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-bg sm:px-7 sm:text-sm sm:tracking-[0.12em] transition-colors duration-200 after:absolute after:inset-0 after:content-[''] group-hover:bg-peach"
+                >
+                  Enter project archive
+                  <ArrowRight
+                    size={18}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-focus-within:translate-x-1"
+                  />
+                </a>
+              </div>
 
-        <Reveal delay={0.1} className="mt-14 md:mt-20">
-          <div className="no-scrollbar -mx-5 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 lg:mx-0 lg:snap-none lg:gap-3 lg:overflow-visible lg:px-0 lg:pb-0">
-            {PROJECTS.map((project) => (
-              <Door
-                key={project.id}
-                project={project}
-                isDesktop={isDesktop}
-                active={activeId === project.id}
-                dimmed={isDesktop && activeId !== null && activeId !== project.id}
-                armed={armed}
-                onActivate={() => setActiveId(project.id)}
-                onDeactivate={() => setActiveId((current) => (current === project.id ? null : current))}
-                onOpen={() => openProject(project.id)}
-              />
-            ))}
+              {/* The doorway. Decorative only. */}
+              <div aria-hidden="true" className="mx-auto w-full max-w-[10rem] sm:max-w-[14rem] lg:col-span-5 lg:max-w-[18rem]">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border-2 border-peach/70 bg-peach/20">
+                  {(['left', 'right'] as const).map((side) => (
+                    <div
+                      key={side}
+                      className={
+                        side === 'left'
+                          ? 'absolute inset-y-0 left-0 w-1/2 border-r border-fg/20 bg-bg-2 transition-transform duration-500 ease-out group-hover:-translate-x-[24%] group-focus-within:-translate-x-[24%]'
+                          : 'absolute inset-y-0 right-0 w-1/2 border-l border-fg/20 bg-bg-2 transition-transform duration-500 ease-out group-hover:translate-x-[24%] group-focus-within:translate-x-[24%]'
+                      }
+                    >
+                      <div className="absolute inset-x-5 bottom-6 top-[22%] border border-fg/10" />
+                      <span
+                        className={
+                          side === 'left'
+                            ? 'absolute right-3 top-1/2 size-1.5 rounded-full bg-peach'
+                            : 'absolute left-3 top-1/2 size-1.5 rounded-full bg-peach'
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-
-          {/* The floor the doors stand on */}
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-5 hidden h-px w-[92%] bg-gradient-to-r from-transparent via-white/30 to-transparent lg:block"
-          />
-
-          <p className="mt-6 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-            {isDesktop ? 'Hover a door to look inside · Click to step in' : 'Swipe to browse · Tap a door to step in'}
-          </p>
         </Reveal>
       </Container>
     </section>

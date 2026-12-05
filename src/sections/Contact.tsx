@@ -1,142 +1,60 @@
 import type { ReactNode } from 'react';
-import { Mail } from 'lucide-react';
-import {
-  PROFILE,
-  getEmailHref,
-  getInstagramHref,
-  getPhoneHref,
-  hasValue,
-} from '../data/profile';
+import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { CONTACT_LINKS, type ContactId } from '../data/profile';
 import { Reveal } from '../animations/Reveal';
 import { Container } from '../components/Container';
-import { GitHubIcon, InstagramIcon } from '../components/BrandIcons';
-import { LinkButton } from '../components/Button';
-import { ContactForm } from '../components/ContactForm';
-import { Magnetic } from '../components/Magnetic';
+import { GitHubIcon, InstagramIcon, WhatsAppIcon } from '../components/BrandIcons';
 import { SectionHeading } from '../components/SectionHeading';
 
-function Placeholder({ text }: { text: string }) {
-  return (
-    <span className="inline-flex flex-wrap items-center gap-3 text-white/45">
-      {text}
-      <span className="rounded-full border border-ember/50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ember">
-        Placeholder
-      </span>
-    </span>
-  );
-}
+const ICONS: Record<ContactId, ReactNode> = {
+  email: <Mail size={22} aria-hidden="true" />,
+  phone: <Phone size={22} aria-hidden="true" />,
+  whatsapp: <WhatsAppIcon className="size-[22px]" />,
+  instagram: <InstagramIcon className="size-[22px]" />,
+  github: <GitHubIcon className="size-[22px]" />,
+};
 
-function InfoRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-1 border-b border-line py-4 sm:grid-cols-[8.5rem_1fr] sm:items-baseline sm:gap-6">
-      <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{label}</dt>
-      <dd className="min-w-0 break-words text-base md:text-lg">{children}</dd>
-    </div>
-  );
-}
-
-const linkClass = 'underline decoration-white/30 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember';
-
+/** Clickable contact options. There is deliberately no form. */
 export function Contact() {
-  const { email, phone } = PROFILE.contact;
-  const instagramHref = getInstagramHref();
-  const phoneHref = getPhoneHref();
-  const githubLabel = PROFILE.socials.github.replace(/^https?:\/\//, '');
-
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-24 md:py-36">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5"
-        style={{ background: 'radial-gradient(60% 60% at 50% 100%, rgb(232 184 109 / 0.09), transparent)' }}
-      />
+    <section id="contact" aria-labelledby="contact-title" className="relative py-14 md:py-20">
+      <Container>
+        <SectionHeading
+          id="contact-title"
+          eyebrow="06 — Contact"
+          title="Let&rsquo;s talk."
+          accent="talk"
+          description="Have a project or an opportunity in mind? Reach me on whichever of these suits you."
+        />
 
-      <Container className="relative">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <SectionHeading
-              id="contact-title"
-              eyebrow="05 — Contact"
-              title="Let's build something worth remembering."
-              accent={['remembering']}
-              description="Have an idea, a project or an opportunity? I'd love to hear about it."
-            />
-
-            <Reveal delay={0.1} className="mt-10">
-              <dl className="border-t border-line">
-                <InfoRow label="Name">{PROFILE.name}</InfoRow>
-                <InfoRow label="Role">{PROFILE.role}</InfoRow>
-                <InfoRow label="Education">{PROFILE.education}</InfoRow>
-                <InfoRow label="Email">
-                  {hasValue(email) ? (
-                    <a href={getEmailHref()} className={linkClass}>
-                      {email}
-                    </a>
-                  ) : (
-                    <Placeholder text="your.email@example.com" />
-                  )}
-                </InfoRow>
-                <InfoRow label="Phone">
-                  {hasValue(phone) ? (
-                    <a href={phoneHref} className={linkClass}>
-                      {phone}
-                    </a>
-                  ) : (
-                    <Placeholder text="+00 000 0000000" />
-                  )}
-                </InfoRow>
-                <InfoRow label="GitHub">
-                  <a href={PROFILE.socials.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {githubLabel}
-                  </a>
-                </InfoRow>
-                <InfoRow label="Instagram">
-                  {instagramHref ? (
-                    <a href={instagramHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      {PROFILE.socials.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@').replace(/\/$/, '')}
-                    </a>
-                  ) : (
-                    <Placeholder text="@your_username" />
-                  )}
-                </InfoRow>
-              </dl>
-            </Reveal>
-
-            <Reveal delay={0.15} className="mt-10 flex flex-wrap items-center gap-3">
-              <Magnetic>
-                <LinkButton href={getEmailHref()} icon={<Mail size={18} />}>
-                  Email me
-                </LinkButton>
-              </Magnetic>
-              <Magnetic>
-                <LinkButton
-                  href={PROFILE.socials.github}
-                  external
-                  variant="outline"
-                  icon={<GitHubIcon className="size-[18px]" />}
+        <Reveal delay={0.05} className="mt-8 md:mt-12">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CONTACT_LINKS.map((link) => (
+              <li key={link.id} className="min-w-0">
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="group flex min-h-24 items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-[border-color,transform] sm:p-5 duration-300 hover:-translate-y-0.5 hover:border-peach"
                 >
-                  GitHub
-                </LinkButton>
-              </Magnetic>
-              {instagramHref && (
-                <Magnetic>
-                  <LinkButton
-                    href={instagramHref}
-                    external
-                    variant="outline"
-                    icon={<InstagramIcon className="size-[18px]" />}
-                  >
-                    Instagram
-                  </LinkButton>
-                </Magnetic>
-              )}
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.2} className="lg:col-span-6">
-            <ContactForm />
-          </Reveal>
-        </div>
+                  <span className="grid size-11 shrink-0 place-items-center sm:size-12 rounded-full border border-peach/50 text-peach transition-colors group-hover:border-peach group-hover:bg-peach group-hover:text-bg">
+                    {ICONS[link.id]}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                      {link.label}
+                    </span>
+                    <span className="mt-1 block text-[0.95rem] font-semibold [overflow-wrap:anywhere] sm:text-base md:text-lg">{link.display}</span>
+                  </span>
+                  <ArrowUpRight
+                    size={18}
+                    aria-hidden="true"
+                    className="shrink-0 text-muted transition-colors group-hover:text-peach"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </section>
   );
