@@ -16,11 +16,11 @@ const ICONS: Record<ToolId, ReactNode> = {
 /** The four development tools, together and apart from the technical skills. */
 export function Tools() {
   return (
-    <section id="tools" aria-labelledby="tools-title" className="relative py-24 md:py-32">
+    <section id="tools" aria-labelledby="tools-title" className="relative py-14 md:py-20">
       <Container>
         <SectionHeading id="tools-title" eyebrow="03 — Tools" title="Development Tools" accent="Tools" />
 
-        <Reveal className="mt-12 md:mt-16">
+        <Reveal className="mt-8 md:mt-12">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map((tool) => (
               <li key={tool.id} className="rounded-xl border border-line bg-surface p-6 md:p-7">

@@ -17,17 +17,17 @@ const ICONS: Record<ContactId, ReactNode> = {
 /** Clickable contact options. There is deliberately no form. */
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-24 md:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-14 md:py-20">
       <Container>
         <SectionHeading
           id="contact-title"
           eyebrow="06 — Contact"
-          title="Let's talk."
+          title="Let&rsquo;s talk."
           accent="talk"
           description="Have a project or an opportunity in mind? Reach me on whichever of these suits you."
         />
 
-        <Reveal delay={0.05} className="mt-12 md:mt-16">
+        <Reveal delay={0.05} className="mt-8 md:mt-12">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CONTACT_LINKS.map((link) => (
               <li key={link.id} className="min-w-0">

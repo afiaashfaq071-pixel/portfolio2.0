@@ -28,7 +28,7 @@ export function ProjectCard({ project, index, highlighted = false }: ProjectCard
         highlighted ? 'border-peach' : 'border-line',
       )}
     >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-2">
+      <div className={cn('relative overflow-hidden border-b border-line bg-bg-2', screenshot && 'aspect-[16/10]')}>
         {screenshot ? (
           <img
             src={screenshot}
@@ -40,9 +40,9 @@ export function ProjectCard({ project, index, highlighted = false }: ProjectCard
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div aria-hidden="true" className="flex h-full flex-col justify-between p-5">
-            <p className="truncate font-mono text-[11px] tracking-[0.1em] text-muted">{host}</p>
-            <p className="font-display text-[clamp(4.5rem,13vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-peach/30 transition-colors duration-300 group-hover:text-peach/55">
+          <div aria-hidden="true" className="flex h-24 items-end justify-between gap-4 px-6 py-4">
+            <p className="min-w-0 truncate pb-1 font-mono text-[11px] tracking-[0.1em] text-muted">{host}</p>
+            <p className="font-display text-[4.5rem] font-extrabold leading-[0.8] tracking-[-0.06em] text-peach/30 transition-colors duration-300 group-hover:text-peach/55">
               {number}
             </p>
           </div>

@@ -17,7 +17,7 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative flex min-h-[calc(100dvh-3.5rem)] items-center py-14 md:min-h-[calc(100dvh-4rem)] md:py-20"
+      className="relative flex items-center pb-6 pt-10 md:pb-10 md:pt-16"
     >
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">

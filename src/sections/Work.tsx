@@ -9,11 +9,11 @@ import { Container } from '../components/Container';
  */
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-32">
+    <section id="work" aria-labelledby="work-title" className="relative py-14 md:py-20">
       <Container>
         <Reveal>
           <div className="group relative overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 focus-within:border-peach hover:border-peach">
-            <div className="grid items-center gap-12 p-6 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-16">
+            <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-16">
               <div className="min-w-0 lg:col-span-7">
                 <p className="mb-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-peach md:text-xs">
                   <span aria-hidden="true" className="h-px w-10 bg-peach" />
@@ -43,7 +43,7 @@ export function Work() {
               </div>
 
               {/* The doorway. Decorative only. */}
-              <div aria-hidden="true" className="mx-auto w-full max-w-[14rem] sm:max-w-[16rem] lg:col-span-5 lg:max-w-[18rem]">
+              <div aria-hidden="true" className="mx-auto w-full max-w-[10rem] sm:max-w-[14rem] lg:col-span-5 lg:max-w-[18rem]">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border-2 border-peach/70 bg-peach/20">
                   {(['left', 'right'] as const).map((side) => (
                     <div

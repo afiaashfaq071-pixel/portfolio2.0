@@ -11,7 +11,7 @@ interface ProjectArchiveProps {
 /** The dedicated archive. It simply maps over the project data, so new projects appear on their own. */
 export function ProjectArchive({ focus }: ProjectArchiveProps) {
   return (
-    <section aria-labelledby="archive-title" className="pb-24 pt-12 md:pb-32 md:pt-16">
+    <section aria-labelledby="archive-title" className="pb-14 pt-8 md:pb-20 md:pt-12">
       <Container>
         <a
           href="#work"
@@ -37,7 +37,7 @@ export function ProjectArchive({ focus }: ProjectArchiveProps) {
           </p>
         </header>
 
-        <ul className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2 xl:grid-cols-3">
           {PROJECTS.map((project, index) => (
             <li key={project.id}>
               <ProjectCard project={project} index={index} highlighted={project.id === focus} />

@@ -43,7 +43,7 @@ export function Skills() {
   const activeGroup = SKILL_GROUPS.find((group) => group.id === active.group);
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="relative py-24 md:py-32">
+    <section id="skills" aria-labelledby="skills-title" className="relative py-14 md:py-20">
       <Container>
         <SectionHeading
           id="skills-title"
@@ -53,7 +53,7 @@ export function Skills() {
           description="The technologies I work with, and where each one shows up in my projects."
         />
 
-        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-8 grid gap-10 md:mt-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             {SKILL_GROUPS.map((group, groupIndex) => (
               <Reveal key={group.id} className={groupIndex > 0 ? 'mt-12' : ''}>

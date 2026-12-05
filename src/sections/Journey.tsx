@@ -7,7 +7,7 @@ import { cn } from '../lib/cn';
 function MilestoneItem({ milestone, number }: { milestone: Milestone; number: string }) {
   const isCurrent = milestone.status === 'current';
   return (
-    <li className="relative pb-12 pl-12 last:pb-0 md:pl-16">
+    <li className="relative pb-9 pl-12 last:pb-0 md:pl-16">
       <span
         aria-hidden="true"
         className={cn(
@@ -35,11 +35,11 @@ function MilestoneItem({ milestone, number }: { milestone: Milestone; number: st
 /** A short, undated timeline. */
 export function Journey() {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative py-24 md:py-32">
+    <section id="journey" aria-labelledby="journey-title" className="relative py-14 md:py-20">
       <Container>
         <SectionHeading id="journey-title" eyebrow="04 — Journey" title="From fundamentals to full projects." accent="full projects" />
 
-        <ol className="relative mt-14 max-w-3xl md:mt-20">
+        <ol className="relative mt-10 max-w-3xl md:mt-14">
           <div aria-hidden="true" className="absolute bottom-2 left-4 top-2 w-px bg-line" />
           {JOURNEY.map((milestone, i) => (
             <MilestoneItem key={milestone.id} milestone={milestone} number={String(i + 1).padStart(2, '0')} />
