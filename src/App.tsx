@@ -1,5 +1,6 @@
-import { useEffect, useMemo, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
+import { Intro, shouldPlayIntro } from './components/Intro';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { PROFILE } from './data/profile';
@@ -18,6 +19,10 @@ const HOME_TITLE = `${PROFILE.name} — ${PROFILE.role}`;
 const ARCHIVE_TITLE = `Project archive — ${PROFILE.name}`;
 
 export default function App() {
+  // 'playing' while the intro covers the page, 'revealed' while it fades, 'off' otherwise.
+  const [introPhase, setIntroPhase] = useState<'playing' | 'revealed' | 'off'>(() =>
+    shouldPlayIntro() ? 'playing' : 'off',
+  );
   const hash = useHash();
   const route = useMemo(() => parseRoute(hash), [hash]);
   const view = route.name;
@@ -46,36 +51,43 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a
-        href="#content"
-        onClick={skipToContent}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-bg"
-      >
-        Skip to main content
-      </a>
+      {introPhase !== 'off' && (
+        <Intro onReveal={() => setIntroPhase('revealed')} onDone={() => setIntroPhase('off')} />
+      )}
 
-      <ScrollProgress />
-      <Navbar route={route} />
+      {/* Inert while the intro is on screen, so keyboard and screen-reader users stay in the intro. */}
+      <div inert={introPhase === 'playing'}>
+        <a
+          href="#content"
+          onClick={skipToContent}
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-bg"
+        >
+          Skip to main content
+        </a>
 
-      <motion.div key={view} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
-        <main id="content" tabIndex={-1} className="outline-none">
-          {view === 'projects' ? (
-            <ProjectArchive focus={focus} />
-          ) : (
-            <>
-              <Hero />
-              <Work />
-              <Skills />
-              <Tools />
-              <Journey />
-              <About />
-              <Contact />
-            </>
-          )}
-        </main>
+        <ScrollProgress />
+        <Navbar route={route} />
 
-        <Footer />
-      </motion.div>
+        <motion.div key={`${view}${introPhase === 'playing' ? '-intro' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
+          <main id="content" tabIndex={-1} className="outline-none">
+            {view === 'projects' ? (
+              <ProjectArchive focus={focus} />
+            ) : (
+              <>
+                <Hero />
+                <Work />
+                <Skills />
+                <Tools />
+                <Journey />
+                <About />
+                <Contact />
+              </>
+            )}
+          </main>
+
+          <Footer />
+        </motion.div>
+      </div>
     </MotionConfig>
   );
 }
