@@ -1,8 +1,9 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE, getContact } from '../data/profile';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import { EASE_OUT } from '../animations/variants';
 import type { Route } from '../lib/route';
@@ -10,7 +11,13 @@ import { Container } from './Container';
 import { GitHubIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
 import { Logo } from './Logo';
 
-const SECTION_IDS: readonly string[] = NAV_ITEMS.map((item) => item.id);
+/** Desktop link order: Home first, then the existing destinations. */
+const DESKTOP_ORDER = ['work', 'skills', 'about', 'journey', 'contact'] as const;
+const DESKTOP_NAV = [
+  { id: 'top', label: 'Home', href: '#top' },
+  ...DESKTOP_ORDER.map((id) => NAV_ITEMS.find((item) => item.id === id)!),
+];
+const SECTION_IDS: readonly string[] = ['top', ...NAV_ITEMS.map((item) => item.id)];
 
 interface NavbarProps {
   route: Route;
@@ -19,6 +26,7 @@ interface NavbarProps {
 export function Navbar({ route }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS, route.name);
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   useLockBodyScroll(open);
 
@@ -37,6 +45,11 @@ export function Navbar({ route }: NavbarProps) {
   useEffect(() => {
     setOpen(false);
   }, [route.name]);
+
+  // The overlay menu is for tablet and phone; close it if the window grows to desktop.
+  useEffect(() => {
+    if (isDesktop) setOpen(false);
+  }, [isDesktop]);
 
   const github = getContact('github');
   const instagram = getContact('instagram');
@@ -63,9 +76,36 @@ export function Navbar({ route }: NavbarProps) {
             <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-fg md:text-xs">Portfolio</span>
           </a>
 
+          <nav aria-label="Primary" className="ml-auto mr-6 hidden h-full items-stretch gap-7 lg:flex xl:mr-8 xl:gap-9">
+            {DESKTOP_NAV.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                aria-current={current === item.id ? 'true' : undefined}
+                onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                  if (item.id === 'top' && route.name === 'home') {
+                    event.preventDefault();
+                    window.scrollTo({ top: 0 });
+                  }
+                }}
+                className="relative flex items-center text-sm font-medium text-fg/75 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-[-1px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-peach after:transition-transform after:duration-200 hover:text-fg hover:after:scale-x-100 aria-[current=true]:text-teal aria-[current=true]:after:scale-x-100 aria-[current=true]:after:bg-teal"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            href="#contact"
+            className="hidden min-h-11 items-center gap-2 rounded-full border border-peach/70 px-5 font-display text-sm font-bold tracking-wide text-fg transition-colors duration-200 hover:border-peach hover:text-peach lg:inline-flex"
+          >
+            Let&rsquo;s Talk
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-fg/25 text-fg transition-colors hover:border-peach hover:text-peach focus-visible:border-peach"
+            className="grid size-11 place-items-center rounded-full border border-fg/25 lg:hidden text-fg transition-colors hover:border-peach hover:text-peach focus-visible:border-peach"
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -82,7 +122,7 @@ export function Navbar({ route }: NavbarProps) {
         {open && (
           <motion.div
             id="site-menu"
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg pb-10 pt-20 md:pt-24"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg pb-10 pt-20 md:pt-24 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
