@@ -17,46 +17,62 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative flex items-center pb-6 pt-10 md:pb-10 md:pt-16"
+      className="relative flex items-center overflow-hidden pb-12 pt-10 md:pb-14 md:pt-14 lg:min-h-[min(calc(100dvh-4rem),52rem)] lg:py-14"
     >
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="min-w-0 lg:col-span-8">
-            <motion.h1
-              {...rise(0.05)}
-              className="font-display text-[clamp(2.6rem,14vw,7rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em] lg:text-[clamp(5rem,11vw,11rem)]"
-            >
-              <span className="block">Abdul</span>
-              <span className="block">Khaliq</span>
-            </motion.h1>
+      {/* Large AK watermark: decorative, low contrast, always behind the copy. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: EASE_OUT, delay: 0.2 }}
+          className="absolute -right-[6vw] bottom-[-3vw] block font-display text-[min(72vw,24rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-fg/[0.045] md:text-[min(60vw,30rem)] lg:right-[2vw] lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:text-[min(36vw,38rem)] lg:leading-none"
+        >
+          AK
+        </motion.span>
+      </div>
 
-            <motion.p
-              {...rise(0.12)}
-              className="mt-7 font-display text-[clamp(1rem,3.8vw,1.75rem)] font-bold uppercase tracking-[0.2em] text-teal"
-            >
-              {PROFILE.role}
-            </motion.p>
-          </div>
+      <Container className="relative">
+        <div className="min-w-0 max-w-2xl">
+          <motion.p
+            {...rise(0)}
+            className="flex items-center gap-4 font-mono text-xs font-medium uppercase tracking-[0.35em] text-peach md:text-sm"
+          >
+            Hello, I am
+            <span aria-hidden="true" className="h-px w-12 bg-peach/70 md:w-24" />
+          </motion.p>
 
-          <div className="min-w-0 lg:col-span-4 lg:pb-3">
-            <motion.p {...rise(0.18)} className="max-w-md text-base text-muted md:text-lg">
-              {PROFILE.tagline.split(PROFILE.taglineHighlight).map((part, i, all) => (
-                <span key={i}>
-                  {part}
-                  {i < all.length - 1 && <span className="text-peach">{PROFILE.taglineHighlight}</span>}
-                </span>
-              ))}
-            </motion.p>
+          <motion.h1
+            {...rise(0.06)}
+            className="mt-4 font-display text-[clamp(2.6rem,14vw,5.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] md:text-[clamp(4.5rem,11vw,6.5rem)] lg:text-[clamp(4.5rem,8.4vw,8.75rem)]"
+          >
+            <span className="block">Abdul</span>
+            <span className="block">Khaliq</span>
+          </motion.h1>
 
-            <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3">
-              <LinkButton href="#/projects" icon={<ArrowRight size={18} />}>
-                View projects
-              </LinkButton>
-              <LinkButton href="#contact" variant="outline">
-                Contact me
-              </LinkButton>
-            </motion.div>
-          </div>
+          <motion.p
+            {...rise(0.12)}
+            className="mt-5 font-display text-[clamp(0.95rem,3.4vw,1.5rem)] font-bold uppercase tracking-[0.28em] text-teal"
+          >
+            {PROFILE.role}
+          </motion.p>
+
+          <motion.p {...rise(0.18)} className="mt-6 max-w-md text-base text-fg/80 md:text-lg">
+            {PROFILE.tagline.split(PROFILE.taglineHighlight).map((part, i, all) => (
+              <span key={i}>
+                {part}
+                {i < all.length - 1 && <span className="text-peach">{PROFILE.taglineHighlight}</span>}
+              </span>
+            ))}
+          </motion.p>
+
+          <motion.div {...rise(0.24)} className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <LinkButton href="#/projects" icon={<ArrowRight size={18} />} className="w-full max-w-[18rem] sm:w-auto">
+              View Projects
+            </LinkButton>
+            <LinkButton href="#contact" variant="outline" className="w-full max-w-[18rem] sm:w-auto">
+              Contact Me
+            </LinkButton>
+          </motion.div>
         </div>
       </Container>
     </section>
