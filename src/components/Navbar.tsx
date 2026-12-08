@@ -99,8 +99,8 @@ export function Navbar({ route }: NavbarProps) {
             href="#contact"
             className="hidden min-h-11 items-center gap-2 rounded-full border border-peach/70 px-5 font-display text-sm font-bold tracking-wide text-fg transition-colors duration-200 hover:border-peach hover:text-peach lg:inline-flex"
           >
-            Let&rsquo;s Talk
             <ArrowUpRight size={16} aria-hidden="true" />
+            Let&rsquo;s Talk
           </a>
 
           <button
